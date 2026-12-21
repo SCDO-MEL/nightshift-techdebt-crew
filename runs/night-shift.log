@@ -1,0 +1,6 @@
+[2026-12-21T00:14:33.844Z] Starting Night Shift Crew runId=ns-e8ab90d1 config={"repoRoot":"/home/nightshift/nightshift/nightshift-techdebt-crew","sonarBaseUrl":"https://sonarcloud.io","sonarOrganization":"scdo-mel","sonarProjectKey":"SCDO-MEL_nightshift-techdebt-crew","hasSonarToken":true,"ollamaHost":"http://127.0.0.1:11434","modelName":"qwen2.5-coder:1.5b","maxRetries":2,"maxIssuesPerCycle":3,"dryRun":true}
+[2026-12-21T00:14:33.847Z] Omega LocalSandbox mode=local traceFile=/home/nightshift/nightshift/nightshift-techdebt-crew/runs/omega-trace.json
+[2026-12-21T00:14:33.869Z] Cycle 1: [Scanner] querying SonarQube Cloud (SCDO-MEL_nightshift-techdebt-crew)
+[2026-12-21T00:14:34.680Z] Cycle 1: [Scanner] qualityGate=NONE openIssues=0
+[2026-12-21T00:14:34.680Z] Cycle 1: [Triage] selected=0 issues
+[2026-12-21T00:14:34.681Z] [Reporter] Morning report written to /home/nightshift/nightshift/nightshift-techdebt-crew/runs/morning-report-2026-12-21.md
