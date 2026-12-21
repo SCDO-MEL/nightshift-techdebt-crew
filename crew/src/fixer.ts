@@ -18,7 +18,31 @@ export interface FixAttemptResult {
 }
 
 export function sanitizeBranchSlug(issueKey: string): string {
-  return issueKey.replace(/[^a-zA-Z0-9._-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 48) || "issue";
+  let sanitized = "";
+  let prevInvalid = false;
+  for (let i = 0; i < issueKey.length; i += 1) {
+    const ch = issueKey[i];
+    const code = issueKey.charCodeAt(i);
+    const isAllowed =
+      (code >= 48 && code <= 57) ||
+      (code >= 65 && code <= 90) ||
+      (code >= 97 && code <= 122) ||
+      ch === "." ||
+      ch === "_" ||
+      ch === "-";
+    if (isAllowed) {
+      sanitized += ch;
+      prevInvalid = false;
+    } else if (!prevInvalid) {
+      sanitized += "-";
+      prevInvalid = true;
+    }
+  }
+  let start = 0;
+  while (start < sanitized.length && sanitized[start] === "-") start += 1;
+  let end = sanitized.length;
+  while (end > start && sanitized[end - 1] === "-") end -= 1;
+  return sanitized.slice(start, end).slice(0, 48) || "issue";
 }
 
 export class FixerAgent {

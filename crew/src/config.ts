@@ -32,6 +32,14 @@ export interface SafeConfigSummary {
   readonly dryRun: boolean;
 }
 
+function stripTrailingSlashes(value: string): string {
+  let end = value.length;
+  while (end > 0 && value.charCodeAt(end - 1) === 47) {
+    end -= 1;
+  }
+  return value.slice(0, end);
+}
+
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): NightShiftConfig {
   const repoRoot = path.resolve(env.REPO_ROOT ?? process.cwd());
   const stateDir = path.join(repoRoot, ".omega");
@@ -52,11 +60,11 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): NightShiftConf
     runsDir,
     traceFile,
     logFile,
-    sonarBaseUrl: (env.SONAR_BASE_URL ?? "https://sonarcloud.io").replace(/\/+$/, ""),
+    sonarBaseUrl: stripTrailingSlashes(env.SONAR_BASE_URL ?? "https://sonarcloud.io"),
     sonarOrganization: env.SONAR_ORGANIZATION ?? env.TIRION_VORTEX_ORGANIZATION ?? "scdo-mel",
     sonarProjectKey: env.SONAR_PROJECT_KEY ?? env.TIRION_VORTEX_PROJECT ?? "SCDO-MEL_nightshift-techdebt-crew",
     sonarToken: env.SONAR_TOKEN,
-    ollamaHost: (env.OLLAMA_HOST ?? "http://127.0.0.1:11434").replace(/\/+$/, ""),
+    ollamaHost: stripTrailingSlashes(env.OLLAMA_HOST ?? "http://127.0.0.1:11434"),
     modelName: env.NIGHTSHIFT_MODEL ?? "qwen2.5-coder:1.5b",
     tirionBin: env.TIRION_BIN ?? "tirion",
     maxRetries,

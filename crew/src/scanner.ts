@@ -35,10 +35,22 @@ export type FetchLike = (input: string, init?: RequestInit) => Promise<Response>
 function parseEffortMinutes(effort?: string): number {
   if (!effort) return 15;
   let total = 0;
-  const hours = effort.match(/(\d+)h/);
-  const mins = effort.match(/(\d+)min/);
-  if (hours) total += Number.parseInt(hours[1], 10) * 60;
-  if (mins) total += Number.parseInt(mins[1], 10);
+  let numStart = -1;
+  for (let i = 0; i < effort.length; i += 1) {
+    const code = effort.charCodeAt(i);
+    const isDigit = code >= 48 && code <= 57;
+    if (isDigit) {
+      if (numStart === -1) numStart = i;
+    } else if (numStart !== -1) {
+      const value = Number.parseInt(effort.slice(numStart, i), 10);
+      if (effort.startsWith("min", i)) {
+        total += value;
+      } else if (effort[i] === "h") {
+        total += value * 60;
+      }
+      numStart = -1;
+    }
+  }
   return total > 0 ? total : 15;
 }
 

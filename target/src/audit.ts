@@ -19,7 +19,7 @@ function computeEntryHash(payload: Omit<AuditEntry, "hash">): string {
     action: payload.action,
     entityId: payload.entityId,
     details: Object.keys(payload.details)
-      .sort()
+      .sort((a, b) => a.localeCompare(b))
       .reduce<Record<string, string | number | boolean>>((acc, key) => {
         acc[key] = payload.details[key];
         return acc;
