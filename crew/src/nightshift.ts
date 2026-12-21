@@ -109,6 +109,7 @@ export async function runNightShift(options: CliOptions, baseConfig: NightShiftC
 
   let cycle = ledger.getSnapshot().cyclesCompleted;
   let lastQualityGate = { status: "NONE", conditions: [] as readonly { status: string; metricKey: string }[] };
+  let lastOpenIssuesCount = 0;
   let lastReportPath = path.join(config.runsDir, `morning-report-${shiftStartedAt.slice(0, 10)}.md`);
 
   try {
@@ -124,10 +125,16 @@ export async function runNightShift(options: CliOptions, baseConfig: NightShiftC
         appendLog(config.logFile, `Cycle ${cycle}: [Scanner] querying SonarQube Cloud (${config.sonarProjectKey})`);
         const scanResult = await scanner.scan(runId);
         lastQualityGate = scanResult.qualityGate;
+        lastOpenIssuesCount = scanResult.issues.length;
         appendLog(
           config.logFile,
           `Cycle ${cycle}: [Scanner] qualityGate=${scanResult.qualityGate.status} openIssues=${scanResult.issues.length}`,
         );
+
+        const reconciled = ledger.reconcileOpenIssues(new Set(scanResult.issues.map((i) => i.key)));
+        if (reconciled.length > 0) {
+          appendLog(config.logFile, `Cycle ${cycle}: [Ledger] reconciled ${reconciled.length} upstream-resolved issue(s)`);
+        }
 
         ledger.saveCheckpoint({
           runId,
@@ -233,6 +240,7 @@ export async function runNightShift(options: CliOptions, baseConfig: NightShiftC
           shiftEndedAt: new Date().toISOString(),
           qualityGate: lastQualityGate,
           ledger: ledger.getSnapshot(),
+          openSonarIssuesCount: lastOpenIssuesCount,
         });
         await recordTrace(traceSink, runId, "reporter", {
           cycle,

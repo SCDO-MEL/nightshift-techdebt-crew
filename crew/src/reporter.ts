@@ -9,6 +9,7 @@ export interface MorningReportInput {
   readonly shiftEndedAt: string;
   readonly qualityGate: QualityGateStatus;
   readonly ledger: LedgerSnapshot;
+  readonly openSonarIssuesCount?: number;
   readonly reportDate?: string;
 }
 
@@ -17,6 +18,7 @@ export function formatMorningReportMarkdown(input: MorningReportInput, config: N
   const prsOpened = entries.filter((e) => e.status === "pr_opened");
   const escalated = entries.filter((e) => e.status === "escalated");
   const pending = entries.filter((e) => e.status === "discovered" || e.status === "triaged");
+  const openSonarIssues = input.openSonarIssuesCount ?? pending.length;
   const totalTirionSessions = entries.reduce((sum, e) => sum + e.tirionSessionIds.length, 0);
 
   const lines: string[] = [
@@ -27,9 +29,10 @@ export function formatMorningReportMarkdown(input: MorningReportInput, config: N
     `- **Shift Window:** ${input.shiftStartedAt} -> ${input.shiftEndedAt}`,
     `- **Cycles Completed:** ${input.ledger.cyclesCompleted}`,
     `- **SonarQube Cloud Quality Gate:** **${input.qualityGate.status}**`,
+    `- **Open SonarQube Issues (latest scan):** ${openSonarIssues}`,
     `- **PRs Opened (awaiting human review):** ${prsOpened.length}`,
     `- **Escalated for Human Review:** ${escalated.length}`,
-    `- **Remaining Backlog:** ${pending.length}`,
+    `- **Remaining Backlog (local ledger):** ${pending.length}`,
     `- **Tirion Coding Sessions Executed:** ${totalTirionSessions}`,
     `- **Pull-the-Plug Recovery Events:** ${input.ledger.recoveryEvents.length}`,
     "",

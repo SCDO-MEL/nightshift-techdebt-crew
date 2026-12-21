@@ -8,7 +8,8 @@ export type IssueLedgerStatus =
   | "verifying"
   | "pr_opened"
   | "escalated"
-  | "skipped";
+  | "skipped"
+  | "resolved";
 
 export interface IssueLedgerEntry {
   readonly issueKey: string;
@@ -188,6 +189,23 @@ export class NightShiftLedger {
     entry.updatedAt = new Date().toISOString();
     this.persist();
     return entry;
+  }
+
+  reconcileOpenIssues(openIssueKeys: ReadonlySet<string>): string[] {
+    const resolvedKeys: string[] = [];
+    const now = new Date().toISOString();
+    for (const entry of Object.values(this.snapshot.entries)) {
+      if ((entry.status === "discovered" || entry.status === "triaged") && !openIssueKeys.has(entry.issueKey)) {
+        entry.status = "resolved";
+        entry.lastError = "Resolved upstream in SonarQube Cloud";
+        entry.updatedAt = now;
+        resolvedKeys.push(entry.issueKey);
+      }
+    }
+    if (resolvedKeys.length > 0) {
+      this.persist();
+    }
+    return resolvedKeys;
   }
 
   incrementCyclesCompleted(): number {

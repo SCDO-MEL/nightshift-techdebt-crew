@@ -111,4 +111,34 @@ describe("NightShiftLedger & Pull-the-Plug Recovery", () => {
       fs.rmSync(tmpDir, { recursive: true, force: true });
     }
   });
+
+  it("reconciles stale discovered/triaged entries when SonarQube Cloud resolves them upstream", () => {
+    const tmpDir = makeTempDir();
+    try {
+      const ledger = new NightShiftLedger(tmpDir);
+      ledger.upsertDiscovered({
+        issueKey: "ISSUE-STALE-1",
+        rule: "typescript:S8786",
+        severity: "MAJOR",
+        component: "SCDO-MEL_nightshift-techdebt-crew:crew/src/scanner.ts",
+        line: 38,
+        message: "Simplify regular expression",
+      });
+      ledger.upsertDiscovered({
+        issueKey: "ISSUE-OPEN-2",
+        rule: "typescript:S8786",
+        severity: "MAJOR",
+        component: "SCDO-MEL_nightshift-techdebt-crew:crew/src/config.ts",
+        line: 55,
+        message: "Still open issue",
+      });
+
+      const resolved = ledger.reconcileOpenIssues(new Set(["ISSUE-OPEN-2"]));
+      assert.deepEqual(resolved, ["ISSUE-STALE-1"]);
+      assert.equal(ledger.getEntry("ISSUE-STALE-1")?.status, "resolved");
+      assert.equal(ledger.getEntry("ISSUE-OPEN-2")?.status, "discovered");
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
 });

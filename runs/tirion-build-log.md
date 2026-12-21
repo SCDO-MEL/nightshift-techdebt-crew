@@ -1,6 +1,6 @@
 # Tirion Build & Verification Session Log
 
-All Tirion sessions below were executed headlessly on scdo (WSL2 Ubuntu 24.04) using local Ollama (qwen2.5-coder:1.5b, bash.00 API spend, zero secrets logged).
+All Tirion sessions below were executed headlessly on scdo (WSL2 Ubuntu 24.04) using local Ollama (qwen2.5-coder:1.5b, $0.00 API spend, zero secrets logged).
 
 | Session ID | Timestamp (AEDT) | Mode | Model | Outcome | Task Summary |
 | --- | --- | --- | --- | --- | --- |
