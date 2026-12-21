@@ -1,0 +1,84 @@
+============================================================
+Night Shift Tech-Debt Crew — Real SIGKILL Pull-the-Plug Test
+Started at: 2026-12-21T11:25:37+11:00
+Host: scdo (Linux 6.18.58.1-microsoft-standard-WSL2)
+============================================================
+[2026-12-21T11:25:37+11:00] [STEP 1] Completing Cycle 1 cleanly so .omega/ledger.json records completed work...
+[2026-12-21T11:25:46+11:00] Cycle 1 complete. .omega/ledger.json:
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-21T00:25:39.608Z",
+  "updatedAt": "2026-12-21T00:25:46.936Z",
+  "cyclesCompleted": 1,
+  "recoveryEvents": [],
+  "entries": {}
+}
+
+[2026-12-21T11:25:46+11:00] [STEP 2] Launching live NightShiftCrew process #1 (direct node PID) for Cycle 2...
+[2026-12-21T11:25:46+11:00] Process #1 started with PID=769
+[2026-12-21T11:25:52+11:00] [STEP 3] Detected live mid-run Cycle 2 checkpoint (2:gatekeeper) after 13x0.25s!
+--- .omega/checkpoint.json BEFORE SIGKILL ---
+{
+  "runId": "ns-8b84a434",
+  "cycle": 2,
+  "activeStep": "gatekeeper",
+  "updatedAt": "2026-12-21T00:25:52.018Z"
+}
+
+--- .omega/ledger.json BEFORE SIGKILL ---
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-21T00:25:39.608Z",
+  "updatedAt": "2026-12-21T00:25:46.936Z",
+  "cyclesCompleted": 1,
+  "recoveryEvents": [],
+  "entries": {}
+}
+
+[2026-12-21T11:25:52+11:00] [STEP 4] Sending SIGKILL (kill -9 769) to simulate sudden power loss...
+[2026-12-21T11:25:52+11:00] Process #1 terminated abruptly with exit status=137 (137 = SIGKILL)
+--- .omega/checkpoint.json AFTER SIGKILL (atomic write survived) ---
+{
+  "runId": "ns-8b84a434",
+  "cycle": 2,
+  "activeStep": "gatekeeper",
+  "updatedAt": "2026-12-21T00:25:52.018Z"
+}
+
+[2026-12-21T11:25:52+11:00] [STEP 5] Restarting NightShiftCrew process #2 to verify pull-the-plug recovery...
+[2026-12-21T11:26:01+11:00] Process #2 exited cleanly with status=0
+--- Process #2 stdout (recovery & resumed Cycle 2 without redoing Cycle 1) ---
+[2026-12-21T00:25:54.821Z] Starting Night Shift Crew runId=ns-0bfbd8db config={"repoRoot":"/home/nightshift/nightshift/nightshift-techdebt-crew","sonarBaseUrl":"https://sonarcloud.io","sonarOrganization":"scdo-mel","sonarProjectKey":"SCDO-MEL_nightshift-techdebt-crew","hasSonarToken":true,"ollamaHost":"http://127.0.0.1:11434","modelName":"qwen2.5-coder:1.5b","maxRetries":2,"maxIssuesPerCycle":3,"dryRun":true}
+[2026-12-21T00:25:54.821Z] Omega LocalSandbox mode=local traceFile=/home/nightshift/nightshift/nightshift-techdebt-crew/runs/omega-trace.json
+[2026-12-21T00:25:54.822Z] Pull-the-plug checkpoint detected: previousRunId=ns-8b84a434 cycle=2 activeStep=gatekeeper activeIssue=none
+[2026-12-21T00:25:54.829Z] Pull-the-plug recovery: sweptSessions=0 recoveredIssues=none
+[2026-12-21T00:25:54.836Z] Cycle 2: [Scanner] querying SonarQube Cloud (SCDO-MEL_nightshift-techdebt-crew)
+[2026-12-21T00:25:56.163Z] Cycle 2: [Scanner] qualityGate=NONE openIssues=0
+[2026-12-21T00:25:56.163Z] Cycle 2: [Triage] selected=0 issues
+[2026-12-21T00:26:01.665Z] Cycle 2: [Gatekeeper] baseline health passed=true typecheck=true tests=true sandbox=local
+[2026-12-21T00:26:01.673Z] Cycle 2: [Reporter] updated /home/nightshift/nightshift/nightshift-techdebt-crew/runs/morning-report-2026-12-21.md
+[2026-12-21T00:26:01.673Z] [Reporter] Shift finished; final report at /home/nightshift/nightshift/nightshift-techdebt-crew/runs/morning-report-2026-12-21.md
+--- .omega/checkpoint.json AFTER RECOVERY ---
+{
+  "runId": "ns-0bfbd8db",
+  "cycle": 2,
+  "activeStep": "idle",
+  "updatedAt": "2026-12-21T00:26:01.673Z"
+}
+
+--- .omega/ledger.json AFTER RECOVERY (cyclesCompleted incremented 1 -> 2) ---
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-21T00:25:39.608Z",
+  "updatedAt": "2026-12-21T00:26:01.669Z",
+  "cyclesCompleted": 2,
+  "recoveryEvents": [],
+  "entries": {}
+}
+
+--- Latest recovery trace entry in runs/omega-trace.json ---
+2:{"traceId":"ns-0bfbd8db","type":"agent.step","timestamp":"2026-12-21T00:25:54.829Z","data":{"agent":"recovery","hadCheckpoint":true,"previousRunId":"ns-8b84a434","previousCycle":2,"sweptSessions":0,"recoveredIssues":[]}},
+============================================================
+RESULT: PASS — Real SIGKILL interrupted Cycle 2 mid-gatekeeper; atomic checkpoint & Cycle 1 ledger survived; restart detected checkpoint, recovered cleanly, and resumed at Cycle 2 without redoing Cycle 1.
+Completed at: 2026-12-21T11:26:01+11:00
+============================================================

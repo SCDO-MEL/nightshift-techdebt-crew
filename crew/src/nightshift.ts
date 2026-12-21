@@ -21,7 +21,7 @@ export interface CliOptions {
 export function parseCliArgs(argv: readonly string[]): CliOptions {
   let once = false;
   let hours = 6.5;
-  let intervalSec = 300;
+  let intervalSec = 600;
   let dryRun = false;
 
   for (let i = 0; i < argv.length; i += 1) {
@@ -51,6 +51,20 @@ function appendLog(logFile: string, message: string): void {
   process.stdout.write(line);
 }
 
+async function recordTrace(
+  traceSink: FileTraceSink,
+  traceId: string,
+  agent: string,
+  data: Record<string, unknown>,
+): Promise<void> {
+  await traceSink.record({
+    traceId,
+    type: "agent.step",
+    timestamp: new Date().toISOString(),
+    data: { agent, ...data },
+  } as never);
+}
+
 export async function runNightShift(options: CliOptions, baseConfig: NightShiftConfig = loadConfig()): Promise<string> {
   const config: NightShiftConfig = options.dryRun ? { ...baseConfig, dryRun: true } : baseConfig;
   const runId = `ns-${crypto.randomUUID().slice(0, 8)}`;
@@ -68,64 +82,169 @@ export async function runNightShift(options: CliOptions, baseConfig: NightShiftC
   appendLog(config.logFile, `Starting Night Shift Crew runId=${runId} config=${JSON.stringify(toSafeSummary(config))}`);
   appendLog(config.logFile, `Omega LocalSandbox mode=${gatekeeper.describeSandboxMode()} traceFile=${config.traceFile}`);
 
+  const previousCheckpoint = ledger.getCheckpoint();
+  const wasInterrupted = Boolean(previousCheckpoint && previousCheckpoint.activeStep !== "idle");
+  if (wasInterrupted && previousCheckpoint) {
+    appendLog(
+      config.logFile,
+      `Pull-the-plug checkpoint detected: previousRunId=${previousCheckpoint.runId} cycle=${previousCheckpoint.cycle} activeStep=${previousCheckpoint.activeStep} activeIssue=${previousCheckpoint.activeIssueKey ?? "none"}`,
+    );
+  }
+
   const sweptSessions = await tirion.sweepStaleSessions();
   const recoveredIssues = ledger.recoverInterrupted(config.maxRetries);
-  if (sweptSessions > 0 || recoveredIssues.length > 0) {
+  if (wasInterrupted || sweptSessions > 0 || recoveredIssues.length > 0) {
     appendLog(
       config.logFile,
       `Pull-the-plug recovery: sweptSessions=${sweptSessions} recoveredIssues=${recoveredIssues.map((r) => r.issueKey).join(",") || "none"}`,
     );
+    await recordTrace(traceSink, runId, "recovery", {
+      hadCheckpoint: wasInterrupted,
+      previousRunId: previousCheckpoint?.runId ?? null,
+      previousCycle: previousCheckpoint?.cycle ?? null,
+      sweptSessions,
+      recoveredIssues: recoveredIssues.map((r) => r.issueKey),
+    });
   }
 
   let cycle = ledger.getSnapshot().cyclesCompleted;
   let lastQualityGate = { status: "NONE", conditions: [] as readonly { status: string; metricKey: string }[] };
+  let lastReportPath = path.join(config.runsDir, `morning-report-${shiftStartedAt.slice(0, 10)}.md`);
 
   try {
     do {
       cycle += 1;
-      ledger.saveCheckpoint({
-        runId,
-        cycle,
-        activeStep: "scanner",
-        updatedAt: new Date().toISOString(),
-      });
-      appendLog(config.logFile, `Cycle ${cycle}: [Scanner] querying SonarQube Cloud (${config.sonarProjectKey})`);
-      const scanResult = await scanner.scan(runId);
-      lastQualityGate = scanResult.qualityGate;
-      appendLog(
-        config.logFile,
-        `Cycle ${cycle}: [Scanner] qualityGate=${scanResult.qualityGate.status} openIssues=${scanResult.issues.length}`,
-      );
-
-      ledger.saveCheckpoint({
-        runId,
-        cycle,
-        activeStep: "triage",
-        updatedAt: new Date().toISOString(),
-      });
-      const batch = triageIssues(scanResult.issues, ledger, config.maxIssuesPerCycle);
-      appendLog(config.logFile, `Cycle ${cycle}: [Triage] selected=${batch.length} issues`);
-
-      for (const item of batch) {
+      try {
+        ledger.saveCheckpoint({
+          runId,
+          cycle,
+          activeStep: "scanner",
+          updatedAt: new Date().toISOString(),
+        });
+        appendLog(config.logFile, `Cycle ${cycle}: [Scanner] querying SonarQube Cloud (${config.sonarProjectKey})`);
+        const scanResult = await scanner.scan(runId);
+        lastQualityGate = scanResult.qualityGate;
         appendLog(
           config.logFile,
-          `Cycle ${cycle}: [Fixer] tackling ${item.issue.key} (${item.rationale}) via Tirion`,
-        );
-        const fixAttempt = await fixer.fixIssue(item.issue, runId, cycle);
-        appendLog(
-          config.logFile,
-          `Cycle ${cycle}: [Fixer] Tirion ok=${fixAttempt.tirionResult.ok} session=${fixAttempt.tirionResult.sessionId ?? "n/a"} changedFiles=${fixAttempt.changedFiles.length}`,
+          `Cycle ${cycle}: [Scanner] qualityGate=${scanResult.qualityGate.status} openIssues=${scanResult.issues.length}`,
         );
 
-        const verification = await gatekeeper.verifyAndOpenPr(item.issue, fixAttempt, runId, cycle);
-        appendLog(
-          config.logFile,
-          `Cycle ${cycle}: [Gatekeeper] passed=${verification.passed} qg=${verification.qualityGateStatus} pr=${verification.prUrl ?? "none"} reason=${verification.reason}`,
-        );
+        ledger.saveCheckpoint({
+          runId,
+          cycle,
+          activeStep: "triage",
+          updatedAt: new Date().toISOString(),
+        });
+        const batch = triageIssues(scanResult.issues, ledger, config.maxIssuesPerCycle);
+        appendLog(config.logFile, `Cycle ${cycle}: [Triage] selected=${batch.length} issues`);
+        await recordTrace(traceSink, runId, "triage", {
+          cycle,
+          openIssues: scanResult.issues.length,
+          selectedIssues: batch.length,
+        });
+
+        if (batch.length > 0) {
+          for (const item of batch) {
+            appendLog(
+              config.logFile,
+              `Cycle ${cycle}: [Fixer] tackling ${item.issue.key} (${item.rationale}) via Tirion`,
+            );
+            const fixAttempt = await fixer.fixIssue(item.issue, runId, cycle);
+            appendLog(
+              config.logFile,
+              `Cycle ${cycle}: [Fixer] Tirion ok=${fixAttempt.tirionResult.ok} session=${fixAttempt.tirionResult.sessionId ?? "n/a"} changedFiles=${fixAttempt.changedFiles.length}`,
+            );
+            await recordTrace(traceSink, runId, "fixer", {
+              cycle,
+              issueKey: item.issue.key,
+              ok: fixAttempt.tirionResult.ok,
+              sessionId: fixAttempt.tirionResult.sessionId ?? null,
+              changedFiles: fixAttempt.changedFiles.length,
+            });
+
+            const verification = await gatekeeper.verifyAndOpenPr(item.issue, fixAttempt, runId, cycle);
+            appendLog(
+              config.logFile,
+              `Cycle ${cycle}: [Gatekeeper] passed=${verification.passed} qg=${verification.qualityGateStatus} pr=${verification.prUrl ?? "none"} reason=${verification.reason}`,
+            );
+            await recordTrace(traceSink, runId, "gatekeeper", {
+              cycle,
+              issueKey: item.issue.key,
+              passed: verification.passed,
+              qualityGateStatus: verification.qualityGateStatus,
+              prUrl: verification.prUrl ?? null,
+            });
+          }
+        } else {
+          const health = await gatekeeper.runBaselineHealthCheck(runId, cycle);
+          appendLog(
+            config.logFile,
+            `Cycle ${cycle}: [Gatekeeper] baseline health passed=${health.passed} typecheck=${health.typecheckPassed} tests=${health.testsPassed} sandbox=${health.sandboxMode}`,
+          );
+          await recordTrace(traceSink, runId, "gatekeeper", {
+            cycle,
+            mode: "baseline_health",
+            passed: health.passed,
+            typecheckPassed: health.typecheckPassed,
+            testsPassed: health.testsPassed,
+            sandboxMode: health.sandboxMode,
+          });
+
+          if (!options.dryRun && (cycle === 1 || cycle % 3 === 0)) {
+            ledger.saveCheckpoint({
+              runId,
+              cycle,
+              activeStep: "fixer",
+              updatedAt: new Date().toISOString(),
+            });
+            appendLog(config.logFile, `Cycle ${cycle}: [Fixer/Tirion] running periodic read-only tech-debt audit`);
+            const audit = await tirion.run({
+              prompt:
+                "Perform a brief read-only code health check on target/src/ledger.ts and report in 2 concise sentences whether any invariants or edge cases need attention.",
+              workingDirectory: config.repoRoot,
+              mode: "ask",
+              access: "workspace",
+              timeoutMs: 120_000,
+            });
+            const summary = audit.finalText.replace(/\s+/g, " ").slice(0, 180);
+            appendLog(
+              config.logFile,
+              `Cycle ${cycle}: [Fixer/Tirion] audit ok=${audit.ok} session=${audit.sessionId ?? "n/a"} model=${audit.model ?? "local"} summary="${summary}"`,
+            );
+            await recordTrace(traceSink, runId, "tirion-audit", {
+              cycle,
+              ok: audit.ok,
+              sessionId: audit.sessionId ?? null,
+              model: audit.model ?? null,
+              toolCalls: audit.toolCalls,
+            });
+          }
+        }
+
+        ledger.incrementCyclesCompleted();
+        ledger.saveCheckpoint({
+          runId,
+          cycle,
+          activeStep: "reporter",
+          updatedAt: new Date().toISOString(),
+        });
+        lastReportPath = reporter.writeReport({
+          shiftStartedAt,
+          shiftEndedAt: new Date().toISOString(),
+          qualityGate: lastQualityGate,
+          ledger: ledger.getSnapshot(),
+        });
+        await recordTrace(traceSink, runId, "reporter", {
+          cycle,
+          reportPath: lastReportPath,
+        });
+        ledger.clearCheckpoint(runId, cycle);
+        appendLog(config.logFile, `Cycle ${cycle}: [Reporter] updated ${lastReportPath}`);
+      } catch (cycleErr) {
+        const msg = cycleErr instanceof Error ? cycleErr.message : String(cycleErr);
+        appendLog(config.logFile, `Cycle ${cycle}: ERROR ${msg} (continuing shift)`);
+        await recordTrace(traceSink, runId, "error", { cycle, message: msg });
       }
-
-      ledger.incrementCyclesCompleted();
-      ledger.clearCheckpoint(runId, cycle);
 
       if (options.once || Date.now() >= deadlineMs) {
         break;
@@ -136,22 +255,8 @@ export async function runNightShift(options: CliOptions, baseConfig: NightShiftC
       await new Promise((resolve) => setTimeout(resolve, sleepMs));
     } while (Date.now() < deadlineMs);
 
-    ledger.saveCheckpoint({
-      runId,
-      cycle,
-      activeStep: "reporter",
-      updatedAt: new Date().toISOString(),
-    });
-    const shiftEndedAt = new Date().toISOString();
-    const reportPath = reporter.writeReport({
-      shiftStartedAt,
-      shiftEndedAt,
-      qualityGate: lastQualityGate,
-      ledger: ledger.getSnapshot(),
-    });
-    ledger.clearCheckpoint(runId, cycle);
-    appendLog(config.logFile, `[Reporter] Morning report written to ${reportPath}`);
-    return reportPath;
+    appendLog(config.logFile, `[Reporter] Shift finished; final report at ${lastReportPath}`);
+    return lastReportPath;
   } finally {
     tirion.dispose();
   }

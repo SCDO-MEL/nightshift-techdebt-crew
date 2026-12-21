@@ -57,6 +57,28 @@ export class GatekeeperAgent {
     return this.sandbox.mode;
   }
 
+  async runBaselineHealthCheck(
+    runId: string,
+    cycle: number,
+  ): Promise<{ passed: boolean; typecheckPassed: boolean; testsPassed: boolean; sandboxMode: string }> {
+    this.ledger.saveCheckpoint({
+      runId,
+      cycle,
+      activeStep: "gatekeeper",
+      updatedAt: new Date().toISOString(),
+    });
+    const typecheck = await this.executor.run("npm", ["run", "typecheck"], this.config.repoRoot);
+    const tests = typecheck.ok
+      ? await this.executor.run("npm", ["test"], this.config.repoRoot)
+      : { ok: false, output: "Skipped tests because typecheck failed" };
+    return {
+      passed: typecheck.ok && tests.ok,
+      typecheckPassed: typecheck.ok,
+      testsPassed: tests.ok,
+      sandboxMode: this.sandbox.mode,
+    };
+  }
+
   private isQualityGatePassing(gate: QualityGateStatus): boolean {
     if (gate.status === "OK") return true;
     if (gate.status === "NONE" && this.config.allowNoneQualityGate) return true;
