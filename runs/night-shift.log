@@ -1,6 +1,231 @@
-[2026-12-21T00:14:33.844Z] Starting Night Shift Crew runId=ns-e8ab90d1 config={"repoRoot":"/home/nightshift/nightshift/nightshift-techdebt-crew","sonarBaseUrl":"https://sonarcloud.io","sonarOrganization":"scdo-mel","sonarProjectKey":"SCDO-MEL_nightshift-techdebt-crew","hasSonarToken":true,"ollamaHost":"http://127.0.0.1:11434","modelName":"qwen2.5-coder:1.5b","maxRetries":2,"maxIssuesPerCycle":3,"dryRun":true}
-[2026-12-21T00:14:33.847Z] Omega LocalSandbox mode=local traceFile=/home/nightshift/nightshift/nightshift-techdebt-crew/runs/omega-trace.json
-[2026-12-21T00:14:33.869Z] Cycle 1: [Scanner] querying SonarQube Cloud (SCDO-MEL_nightshift-techdebt-crew)
-[2026-12-21T00:14:34.680Z] Cycle 1: [Scanner] qualityGate=NONE openIssues=0
-[2026-12-21T00:14:34.680Z] Cycle 1: [Triage] selected=0 issues
-[2026-12-21T00:14:34.681Z] [Reporter] Morning report written to /home/nightshift/nightshift/nightshift-techdebt-crew/runs/morning-report-2026-12-21.md
+[2026-12-21T00:29:04.105Z] Starting Night Shift Crew runId=ns-5c62243a config={"repoRoot":"/home/nightshift/nightshift/nightshift-techdebt-crew","sonarBaseUrl":"https://sonarcloud.io","sonarOrganization":"scdo-mel","sonarProjectKey":"SCDO-MEL_nightshift-techdebt-crew","hasSonarToken":true,"ollamaHost":"http://127.0.0.1:11434","modelName":"qwen2.5-coder:1.5b","maxRetries":2,"maxIssuesPerCycle":3,"dryRun":false}
+[2026-12-21T00:29:04.105Z] Omega LocalSandbox mode=local traceFile=/home/nightshift/nightshift/nightshift-techdebt-crew/runs/omega-trace.json
+[2026-12-21T00:29:04.111Z] Cycle 1: [Scanner] querying SonarQube Cloud (SCDO-MEL_nightshift-techdebt-crew)
+[2026-12-21T00:29:05.716Z] Cycle 1: [Scanner] qualityGate=NONE openIssues=0
+[2026-12-21T00:29:05.717Z] Cycle 1: [Triage] selected=0 issues
+[2026-12-21T00:29:10.812Z] Cycle 1: [Gatekeeper] baseline health passed=true typecheck=true tests=true sandbox=local
+[2026-12-21T00:29:10.814Z] Cycle 1: [Fixer/Tirion] running periodic read-only tech-debt audit
+[2026-12-21T00:31:10.790Z] Cycle 1: [Fixer/Tirion] audit ok=true session=sess_24050ca3169637b4 model=qwen2.5-coder:1.5b summary="```json {"name": "read_slice", "arguments": {"path": "/home/nightshift/nightshift/nightshift-techdebt-crew/canvases/target/src/ledger.ts", "start_line": null, "limit": 128000}} ```"
+[2026-12-21T00:31:10.799Z] Cycle 1: [Reporter] updated /home/nightshift/nightshift/nightshift-techdebt-crew/runs/morning-report-2026-12-21.md
+[2026-12-21T00:31:10.800Z] Cycle 1 complete. Sleeping 600s until next shift cycle.
+[2026-12-21T00:42:02.511Z] Cycle 2: [Scanner] querying SonarQube Cloud (SCDO-MEL_nightshift-techdebt-crew)
+[2026-12-21T00:42:04.036Z] Cycle 2: [Scanner] qualityGate=NONE openIssues=0
+[2026-12-21T00:42:04.036Z] Cycle 2: [Triage] selected=0 issues
+[2026-12-21T00:42:10.063Z] Cycle 2: [Gatekeeper] baseline health passed=true typecheck=true tests=true sandbox=local
+[2026-12-21T00:42:10.069Z] Cycle 2: [Reporter] updated /home/nightshift/nightshift/nightshift-techdebt-crew/runs/morning-report-2026-12-21.md
+[2026-12-21T00:42:10.069Z] Cycle 2 complete. Sleeping 600s until next shift cycle.
+[2026-12-21T00:53:03.584Z] Cycle 3: [Scanner] querying SonarQube Cloud (SCDO-MEL_nightshift-techdebt-crew)
+[2026-12-21T00:53:04.943Z] Cycle 3: [Scanner] qualityGate=ERROR openIssues=6
+[2026-12-21T00:53:04.947Z] Cycle 3: [Triage] selected=3 issues
+[2026-12-21T00:53:04.950Z] Cycle 3: [Fixer] tackling AaKWFWIVfV6pZh3adjXg (CRITICAL BUG (10m est., 0 prior attempts)) via Tirion
+[2026-12-21T00:55:26.168Z] Cycle 3: [Fixer] Tirion ok=true session=sess_82b752b076b39c6f changedFiles=0
+[2026-12-21T00:55:33.149Z] Cycle 3: [Gatekeeper] passed=true qg=OK pr=none reason=All gates green; no diff to open PR
+[2026-12-21T00:55:33.154Z] Cycle 3: [Fixer] tackling AaKWFWGhfV6pZh3adjXb (MAJOR CODE_SMELL (20m est., 0 prior attempts)) via Tirion
+[2026-12-21T00:57:43.014Z] Cycle 3: [Fixer] Tirion ok=true session=sess_14e89f060393d1d4 changedFiles=0
+[2026-12-21T00:57:50.532Z] Cycle 3: [Gatekeeper] passed=true qg=OK pr=none reason=All gates green; no diff to open PR
+[2026-12-21T00:57:50.535Z] Cycle 3: [Fixer] tackling AaKWFWIJfV6pZh3adjXc (MAJOR CODE_SMELL (20m est., 0 prior attempts)) via Tirion
+[2026-12-21T00:59:52.060Z] Cycle 3: [Fixer] Tirion ok=true session=sess_61139445e1fb1212 changedFiles=0
+[2026-12-21T01:00:02.530Z] Cycle 3: [Gatekeeper] passed=true qg=OK pr=none reason=All gates green; no diff to open PR
+[2026-12-21T01:00:02.541Z] Cycle 3: [Reporter] updated /home/nightshift/nightshift/nightshift-techdebt-crew/runs/morning-report-2026-12-21.md
+[2026-12-21T01:00:02.541Z] Cycle 3 complete. Sleeping 600s until next shift cycle.
+[2026-12-21T01:11:02.258Z] Cycle 4: [Scanner] querying SonarQube Cloud (SCDO-MEL_nightshift-techdebt-crew)
+[2026-12-21T01:11:03.607Z] Cycle 4: [Scanner] qualityGate=OK openIssues=0
+[2026-12-21T01:11:03.607Z] Cycle 4: [Triage] selected=0 issues
+[2026-12-21T01:11:09.749Z] Cycle 4: [Gatekeeper] baseline health passed=true typecheck=true tests=true sandbox=local
+[2026-12-21T01:11:09.755Z] Cycle 4: [Reporter] updated /home/nightshift/nightshift/nightshift-techdebt-crew/runs/morning-report-2026-12-21.md
+[2026-12-21T01:11:09.755Z] Cycle 4 complete. Sleeping 600s until next shift cycle.
+[2026-12-21T01:22:09.389Z] Cycle 5: [Scanner] querying SonarQube Cloud (SCDO-MEL_nightshift-techdebt-crew)
+[2026-12-21T01:22:10.613Z] Cycle 5: [Scanner] qualityGate=OK openIssues=0
+[2026-12-21T01:22:10.613Z] Cycle 5: [Triage] selected=0 issues
+[2026-12-21T01:22:16.372Z] Cycle 5: [Gatekeeper] baseline health passed=true typecheck=true tests=true sandbox=local
+[2026-12-21T01:22:16.377Z] Cycle 5: [Reporter] updated /home/nightshift/nightshift/nightshift-techdebt-crew/runs/morning-report-2026-12-21.md
+[2026-12-21T01:22:16.377Z] Cycle 5 complete. Sleeping 600s until next shift cycle.
+[2026-12-21T01:33:19.799Z] Cycle 6: [Scanner] querying SonarQube Cloud (SCDO-MEL_nightshift-techdebt-crew)
+[2026-12-21T01:33:21.116Z] Cycle 6: [Scanner] qualityGate=OK openIssues=0
+[2026-12-21T01:33:21.117Z] Cycle 6: [Triage] selected=0 issues
+[2026-12-21T01:33:27.182Z] Cycle 6: [Gatekeeper] baseline health passed=true typecheck=true tests=true sandbox=local
+[2026-12-21T01:33:27.184Z] Cycle 6: [Fixer/Tirion] running periodic read-only tech-debt audit
+[2026-12-21T01:35:27.735Z] Cycle 6: [Fixer/Tirion] audit ok=true session=sess_b2426f9d51736daa model=qwen2.5-coder:1.5b summary="To check the code health of `target/src/ledger.ts`, follow these steps: 1. Navigate to the file's directory: ``` cd /home/nightshift/nightshift/nightshift-techdebt-crew/target/src "
+[2026-12-21T01:35:27.741Z] Cycle 6: [Reporter] updated /home/nightshift/nightshift/nightshift-techdebt-crew/runs/morning-report-2026-12-21.md
+[2026-12-21T01:35:27.741Z] Cycle 6 complete. Sleeping 600s until next shift cycle.
+[2026-12-21T01:46:30.769Z] Cycle 7: [Scanner] querying SonarQube Cloud (SCDO-MEL_nightshift-techdebt-crew)
+[2026-12-21T01:46:32.140Z] Cycle 7: [Scanner] qualityGate=OK openIssues=0
+[2026-12-21T01:46:32.140Z] Cycle 7: [Triage] selected=0 issues
+[2026-12-21T01:46:38.163Z] Cycle 7: [Gatekeeper] baseline health passed=true typecheck=true tests=true sandbox=local
+[2026-12-21T01:46:38.168Z] Cycle 7: [Reporter] updated /home/nightshift/nightshift/nightshift-techdebt-crew/runs/morning-report-2026-12-21.md
+[2026-12-21T01:46:38.168Z] Cycle 7 complete. Sleeping 600s until next shift cycle.
+[2026-12-21T01:57:43.927Z] Cycle 8: [Scanner] querying SonarQube Cloud (SCDO-MEL_nightshift-techdebt-crew)
+[2026-12-21T01:57:45.245Z] Cycle 8: [Scanner] qualityGate=OK openIssues=0
+[2026-12-21T01:57:45.246Z] Cycle 8: [Triage] selected=0 issues
+[2026-12-21T01:57:50.910Z] Cycle 8: [Gatekeeper] baseline health passed=true typecheck=true tests=true sandbox=local
+[2026-12-21T01:57:50.917Z] Cycle 8: [Reporter] updated /home/nightshift/nightshift/nightshift-techdebt-crew/runs/morning-report-2026-12-21.md
+[2026-12-21T01:57:50.917Z] Cycle 8 complete. Sleeping 600s until next shift cycle.
+[2026-12-21T02:08:55.605Z] Cycle 9: [Scanner] querying SonarQube Cloud (SCDO-MEL_nightshift-techdebt-crew)
+[2026-12-21T02:08:57.212Z] Cycle 9: [Scanner] qualityGate=OK openIssues=0
+[2026-12-21T02:08:57.212Z] Cycle 9: [Triage] selected=0 issues
+[2026-12-21T02:09:03.323Z] Cycle 9: [Gatekeeper] baseline health passed=true typecheck=true tests=true sandbox=local
+[2026-12-21T02:09:03.325Z] Cycle 9: [Fixer/Tirion] running periodic read-only tech-debt audit
+[2026-12-21T02:11:03.337Z] Cycle 9: [Fixer/Tirion] audit ok=true session=sess_d823e6deee89ba61 model=qwen2.5-coder:1.5b summary="Here is the result of the brief code health check: ### Summary **Current Status:** - No critical issues or edge cases were found in `src/ledger.ts`. ### Detailed Analysis **Search "
+[2026-12-21T02:11:03.344Z] Cycle 9: [Reporter] updated /home/nightshift/nightshift/nightshift-techdebt-crew/runs/morning-report-2026-12-21.md
+[2026-12-21T02:11:03.344Z] Cycle 9 complete. Sleeping 600s until next shift cycle.
+[2026-12-21T02:22:09.561Z] Cycle 10: [Scanner] querying SonarQube Cloud (SCDO-MEL_nightshift-techdebt-crew)
+[2026-12-21T02:22:11.039Z] Cycle 10: [Scanner] qualityGate=OK openIssues=0
+[2026-12-21T02:22:11.039Z] Cycle 10: [Triage] selected=0 issues
+[2026-12-21T02:22:16.837Z] Cycle 10: [Gatekeeper] baseline health passed=true typecheck=true tests=true sandbox=local
+[2026-12-21T02:22:16.844Z] Cycle 10: [Reporter] updated /home/nightshift/nightshift/nightshift-techdebt-crew/runs/morning-report-2026-12-21.md
+[2026-12-21T02:22:16.844Z] Cycle 10 complete. Sleeping 600s until next shift cycle.
+[2026-12-21T02:33:20.257Z] Cycle 11: [Scanner] querying SonarQube Cloud (SCDO-MEL_nightshift-techdebt-crew)
+[2026-12-21T02:33:20.974Z] Cycle 11: [Scanner] qualityGate=OK openIssues=0
+[2026-12-21T02:33:20.975Z] Cycle 11: [Triage] selected=0 issues
+[2026-12-21T02:33:27.023Z] Cycle 11: [Gatekeeper] baseline health passed=true typecheck=true tests=true sandbox=local
+[2026-12-21T02:33:27.028Z] Cycle 11: [Reporter] updated /home/nightshift/nightshift/nightshift-techdebt-crew/runs/morning-report-2026-12-21.md
+[2026-12-21T02:33:27.028Z] Cycle 11 complete. Sleeping 600s until next shift cycle.
+[2026-12-21T02:44:32.883Z] Cycle 12: [Scanner] querying SonarQube Cloud (SCDO-MEL_nightshift-techdebt-crew)
+[2026-12-21T02:44:33.978Z] Cycle 12: [Scanner] qualityGate=OK openIssues=0
+[2026-12-21T02:44:33.978Z] Cycle 12: [Triage] selected=0 issues
+[2026-12-21T02:44:39.860Z] Cycle 12: [Gatekeeper] baseline health passed=true typecheck=true tests=true sandbox=local
+[2026-12-21T02:44:39.863Z] Cycle 12: [Fixer/Tirion] running periodic read-only tech-debt audit
+[2026-12-21T02:46:25.641Z] Cycle 12: [Fixer/Tirion] audit ok=true session=sess_57cf2d1344b2a4ea model=qwen2.5-coder:1.5b summary="```json { "name": "diff_context", "arguments": { "paths": [ "target/src/ledger.ts" ] } } ```"
+[2026-12-21T02:46:25.648Z] Cycle 12: [Reporter] updated /home/nightshift/nightshift/nightshift-techdebt-crew/runs/morning-report-2026-12-21.md
+[2026-12-21T02:46:25.648Z] Cycle 12 complete. Sleeping 600s until next shift cycle.
+[2026-12-21T02:57:26.991Z] Cycle 13: [Scanner] querying SonarQube Cloud (SCDO-MEL_nightshift-techdebt-crew)
+[2026-12-21T02:57:28.361Z] Cycle 13: [Scanner] qualityGate=OK openIssues=0
+[2026-12-21T02:57:28.361Z] Cycle 13: [Triage] selected=0 issues
+[2026-12-21T02:57:38.004Z] Cycle 13: [Gatekeeper] baseline health passed=true typecheck=true tests=true sandbox=local
+[2026-12-21T02:57:38.010Z] Cycle 13: [Reporter] updated /home/nightshift/nightshift/nightshift-techdebt-crew/runs/morning-report-2026-12-21.md
+[2026-12-21T02:57:38.010Z] Cycle 13 complete. Sleeping 600s until next shift cycle.
+[2026-12-21T03:08:38.059Z] Cycle 14: [Scanner] querying SonarQube Cloud (SCDO-MEL_nightshift-techdebt-crew)
+[2026-12-21T03:08:39.582Z] Cycle 14: [Scanner] qualityGate=OK openIssues=0
+[2026-12-21T03:08:39.582Z] Cycle 14: [Triage] selected=0 issues
+[2026-12-21T03:08:45.444Z] Cycle 14: [Gatekeeper] baseline health passed=true typecheck=true tests=true sandbox=local
+[2026-12-21T03:08:45.450Z] Cycle 14: [Reporter] updated /home/nightshift/nightshift/nightshift-techdebt-crew/runs/morning-report-2026-12-21.md
+[2026-12-21T03:08:45.450Z] Cycle 14 complete. Sleeping 600s until next shift cycle.
+[2026-12-21T03:19:51.551Z] Cycle 15: [Scanner] querying SonarQube Cloud (SCDO-MEL_nightshift-techdebt-crew)
+[2026-12-21T03:19:52.918Z] Cycle 15: [Scanner] qualityGate=OK openIssues=0
+[2026-12-21T03:19:52.919Z] Cycle 15: [Triage] selected=0 issues
+[2026-12-21T03:19:58.923Z] Cycle 15: [Gatekeeper] baseline health passed=true typecheck=true tests=true sandbox=local
+[2026-12-21T03:19:58.926Z] Cycle 15: [Fixer/Tirion] running periodic read-only tech-debt audit
+[2026-12-21T03:22:13.256Z] Cycle 15: [Fixer/Tirion] audit ok=false session=n/a model=local summary=""
+[2026-12-21T03:22:13.268Z] Cycle 15: [Reporter] updated /home/nightshift/nightshift/nightshift-techdebt-crew/runs/morning-report-2026-12-21.md
+[2026-12-21T03:22:13.268Z] Cycle 15 complete. Sleeping 600s until next shift cycle.
+[2026-12-21T03:33:17.588Z] Cycle 16: [Scanner] querying SonarQube Cloud (SCDO-MEL_nightshift-techdebt-crew)
+[2026-12-21T03:33:18.732Z] Cycle 16: [Scanner] qualityGate=OK openIssues=0
+[2026-12-21T03:33:18.732Z] Cycle 16: [Triage] selected=0 issues
+[2026-12-21T03:33:24.651Z] Cycle 16: [Gatekeeper] baseline health passed=true typecheck=true tests=true sandbox=local
+[2026-12-21T03:33:24.656Z] Cycle 16: [Reporter] updated /home/nightshift/nightshift/nightshift-techdebt-crew/runs/morning-report-2026-12-21.md
+[2026-12-21T03:33:24.657Z] Cycle 16 complete. Sleeping 600s until next shift cycle.
+[2026-12-21T03:44:27.249Z] Cycle 17: [Scanner] querying SonarQube Cloud (SCDO-MEL_nightshift-techdebt-crew)
+[2026-12-21T03:44:32.154Z] Cycle 17: [Scanner] qualityGate=OK openIssues=0
+[2026-12-21T03:44:32.154Z] Cycle 17: [Triage] selected=0 issues
+[2026-12-21T03:44:37.915Z] Cycle 17: [Gatekeeper] baseline health passed=true typecheck=true tests=true sandbox=local
+[2026-12-21T03:44:37.921Z] Cycle 17: [Reporter] updated /home/nightshift/nightshift/nightshift-techdebt-crew/runs/morning-report-2026-12-21.md
+[2026-12-21T03:44:37.921Z] Cycle 17 complete. Sleeping 600s until next shift cycle.
+[2026-12-21T03:55:38.272Z] Cycle 18: [Scanner] querying SonarQube Cloud (SCDO-MEL_nightshift-techdebt-crew)
+[2026-12-21T03:55:39.023Z] Cycle 18: [Scanner] qualityGate=OK openIssues=0
+[2026-12-21T03:55:39.024Z] Cycle 18: [Triage] selected=0 issues
+[2026-12-21T03:55:44.613Z] Cycle 18: [Gatekeeper] baseline health passed=true typecheck=true tests=true sandbox=local
+[2026-12-21T03:55:44.616Z] Cycle 18: [Fixer/Tirion] running periodic read-only tech-debt audit
+[2026-12-21T03:57:24.645Z] Cycle 18: [Fixer/Tirion] audit ok=true session=sess_95cd861ef9a905e9 model=qwen2.5-coder:1.5b summary="```json { "name": "read_slice", "arguments": { "path": "src/ledger.ts", "start_line": null, "limit": 100 } } ```"
+[2026-12-21T03:57:24.652Z] Cycle 18: [Reporter] updated /home/nightshift/nightshift/nightshift-techdebt-crew/runs/morning-report-2026-12-21.md
+[2026-12-21T03:57:24.652Z] Cycle 18 complete. Sleeping 600s until next shift cycle.
+[2026-12-21T04:08:31.016Z] Cycle 19: [Scanner] querying SonarQube Cloud (SCDO-MEL_nightshift-techdebt-crew)
+[2026-12-21T04:08:32.384Z] Cycle 19: [Scanner] qualityGate=OK openIssues=0
+[2026-12-21T04:08:32.384Z] Cycle 19: [Triage] selected=0 issues
+[2026-12-21T04:08:38.222Z] Cycle 19: [Gatekeeper] baseline health passed=true typecheck=true tests=true sandbox=local
+[2026-12-21T04:08:38.228Z] Cycle 19: [Reporter] updated /home/nightshift/nightshift/nightshift-techdebt-crew/runs/morning-report-2026-12-21.md
+[2026-12-21T04:08:38.228Z] Cycle 19 complete. Sleeping 600s until next shift cycle.
+[2026-12-21T04:19:41.879Z] Cycle 20: [Scanner] querying SonarQube Cloud (SCDO-MEL_nightshift-techdebt-crew)
+[2026-12-21T04:19:43.273Z] Cycle 20: [Scanner] qualityGate=OK openIssues=0
+[2026-12-21T04:19:43.273Z] Cycle 20: [Triage] selected=0 issues
+[2026-12-21T04:19:49.039Z] Cycle 20: [Gatekeeper] baseline health passed=true typecheck=true tests=true sandbox=local
+[2026-12-21T04:19:49.045Z] Cycle 20: [Reporter] updated /home/nightshift/nightshift/nightshift-techdebt-crew/runs/morning-report-2026-12-21.md
+[2026-12-21T04:19:49.045Z] Cycle 20 complete. Sleeping 600s until next shift cycle.
+[2026-12-21T04:30:55.512Z] Cycle 21: [Scanner] querying SonarQube Cloud (SCDO-MEL_nightshift-techdebt-crew)
+[2026-12-21T04:30:56.926Z] Cycle 21: [Scanner] qualityGate=OK openIssues=0
+[2026-12-21T04:30:56.926Z] Cycle 21: [Triage] selected=0 issues
+[2026-12-21T04:31:03.019Z] Cycle 21: [Gatekeeper] baseline health passed=true typecheck=true tests=true sandbox=local
+[2026-12-21T04:31:03.021Z] Cycle 21: [Fixer/Tirion] running periodic read-only tech-debt audit
+[2026-12-21T04:32:59.381Z] Cycle 21: [Fixer/Tirion] audit ok=true session=sess_d10bb1a1d86a835f model=qwen2.5-coder:1.5b summary="<access>Ask mode</access> <proposed_plan> - <step>Read and understand the contents of `target/src/ledger.ts` to identify any invariants or edge cases.</step> - <step>Search for any"
+[2026-12-21T04:32:59.387Z] Cycle 21: [Reporter] updated /home/nightshift/nightshift/nightshift-techdebt-crew/runs/morning-report-2026-12-21.md
+[2026-12-21T04:32:59.387Z] Cycle 21 complete. Sleeping 600s until next shift cycle.
+[2026-12-21T04:44:06.195Z] Cycle 22: [Scanner] querying SonarQube Cloud (SCDO-MEL_nightshift-techdebt-crew)
+[2026-12-21T04:44:07.066Z] Cycle 22: [Scanner] qualityGate=OK openIssues=0
+[2026-12-21T04:44:07.066Z] Cycle 22: [Triage] selected=0 issues
+[2026-12-21T04:44:13.292Z] Cycle 22: [Gatekeeper] baseline health passed=true typecheck=true tests=true sandbox=local
+[2026-12-21T04:44:13.298Z] Cycle 22: [Reporter] updated /home/nightshift/nightshift/nightshift-techdebt-crew/runs/morning-report-2026-12-21.md
+[2026-12-21T04:44:13.298Z] Cycle 22 complete. Sleeping 600s until next shift cycle.
+[2026-12-21T04:55:15.072Z] Cycle 23: [Scanner] querying SonarQube Cloud (SCDO-MEL_nightshift-techdebt-crew)
+[2026-12-21T04:55:15.781Z] Cycle 23: [Scanner] qualityGate=OK openIssues=0
+[2026-12-21T04:55:15.781Z] Cycle 23: [Triage] selected=0 issues
+[2026-12-21T04:55:25.060Z] Cycle 23: [Gatekeeper] baseline health passed=true typecheck=true tests=true sandbox=local
+[2026-12-21T04:55:25.066Z] Cycle 23: [Reporter] updated /home/nightshift/nightshift/nightshift-techdebt-crew/runs/morning-report-2026-12-21.md
+[2026-12-21T04:55:25.066Z] Cycle 23 complete. Sleeping 600s until next shift cycle.
+[2026-12-21T05:06:29.231Z] Cycle 24: [Scanner] querying SonarQube Cloud (SCDO-MEL_nightshift-techdebt-crew)
+[2026-12-21T05:06:30.867Z] Cycle 24: [Scanner] qualityGate=OK openIssues=0
+[2026-12-21T05:06:30.867Z] Cycle 24: [Triage] selected=0 issues
+[2026-12-21T05:06:40.321Z] Cycle 24: [Gatekeeper] baseline health passed=true typecheck=true tests=true sandbox=local
+[2026-12-21T05:06:40.322Z] Cycle 24: [Fixer/Tirion] running periodic read-only tech-debt audit
+[2026-12-21T05:08:19.758Z] Cycle 24: [Fixer/Tirion] audit ok=true session=sess_ce922206b98ad476 model=qwen2.5-coder:1.5b summary="```json { "name": "diff_context", "arguments": { "path": [ "/home/nightshift/nightshift/nightshift-techdebt-crew/crew/src/ledger.ts" ], "diff_baseline": "branch", "offset": 0, "lim"
+[2026-12-21T05:08:19.763Z] Cycle 24: [Reporter] updated /home/nightshift/nightshift/nightshift-techdebt-crew/runs/morning-report-2026-12-21.md
+[2026-12-21T05:08:19.763Z] Cycle 24 complete. Sleeping 600s until next shift cycle.
+[2026-12-21T05:19:25.035Z] Cycle 25: [Scanner] querying SonarQube Cloud (SCDO-MEL_nightshift-techdebt-crew)
+[2026-12-21T05:19:26.439Z] Cycle 25: [Scanner] qualityGate=OK openIssues=0
+[2026-12-21T05:19:26.439Z] Cycle 25: [Triage] selected=0 issues
+[2026-12-21T05:19:31.757Z] Cycle 25: [Gatekeeper] baseline health passed=true typecheck=true tests=true sandbox=local
+[2026-12-21T05:19:31.761Z] Cycle 25: [Reporter] updated /home/nightshift/nightshift/nightshift-techdebt-crew/runs/morning-report-2026-12-21.md
+[2026-12-21T05:19:31.761Z] Cycle 25 complete. Sleeping 600s until next shift cycle.
+[2026-12-21T05:30:38.642Z] Cycle 26: [Scanner] querying SonarQube Cloud (SCDO-MEL_nightshift-techdebt-crew)
+[2026-12-21T05:30:39.827Z] Cycle 26: [Scanner] qualityGate=OK openIssues=0
+[2026-12-21T05:30:39.827Z] Cycle 26: [Triage] selected=0 issues
+[2026-12-21T05:30:45.223Z] Cycle 26: [Gatekeeper] baseline health passed=true typecheck=true tests=true sandbox=local
+[2026-12-21T05:30:45.227Z] Cycle 26: [Reporter] updated /home/nightshift/nightshift/nightshift-techdebt-crew/runs/morning-report-2026-12-21.md
+[2026-12-21T05:30:45.227Z] Cycle 26 complete. Sleeping 600s until next shift cycle.
+[2026-12-21T05:41:52.140Z] Cycle 27: [Scanner] querying SonarQube Cloud (SCDO-MEL_nightshift-techdebt-crew)
+[2026-12-21T05:41:53.464Z] Cycle 27: [Scanner] qualityGate=OK openIssues=0
+[2026-12-21T05:41:53.464Z] Cycle 27: [Triage] selected=0 issues
+[2026-12-21T05:41:58.813Z] Cycle 27: [Gatekeeper] baseline health passed=true typecheck=true tests=true sandbox=local
+[2026-12-21T05:41:58.817Z] Cycle 27: [Fixer/Tirion] running periodic read-only tech-debt audit
+[2026-12-21T05:43:40.382Z] Cycle 27: [Fixer/Tirion] audit ok=true session=sess_79924c00f5916b01 model=qwen2.5-coder:1.5b summary="<stale_reads>[/home/nightshift/nightshift/nightshift-techdebt-crew-269a90057e05018dc1c7cce89ea144ae/canvases/target/src/ledger.ts]</stale_reads> <tools> {"name": "grep", "arguments"
+[2026-12-21T05:43:40.388Z] Cycle 27: [Reporter] updated /home/nightshift/nightshift/nightshift-techdebt-crew/runs/morning-report-2026-12-21.md
+[2026-12-21T05:43:40.388Z] Cycle 27 complete. Sleeping 600s until next shift cycle.
+[2026-12-21T05:54:43.692Z] Cycle 28: [Scanner] querying SonarQube Cloud (SCDO-MEL_nightshift-techdebt-crew)
+[2026-12-21T05:54:45.104Z] Cycle 28: [Scanner] qualityGate=OK openIssues=0
+[2026-12-21T05:54:45.104Z] Cycle 28: [Triage] selected=0 issues
+[2026-12-21T05:54:50.387Z] Cycle 28: [Gatekeeper] baseline health passed=true typecheck=true tests=true sandbox=local
+[2026-12-21T05:54:50.391Z] Cycle 28: [Reporter] updated /home/nightshift/nightshift/nightshift-techdebt-crew/runs/morning-report-2026-12-21.md
+[2026-12-21T05:54:50.392Z] Cycle 28 complete. Sleeping 600s until next shift cycle.
+[2026-12-21T06:05:57.311Z] Cycle 29: [Scanner] querying SonarQube Cloud (SCDO-MEL_nightshift-techdebt-crew)
+[2026-12-21T06:05:58.698Z] Cycle 29: [Scanner] qualityGate=OK openIssues=0
+[2026-12-21T06:05:58.698Z] Cycle 29: [Triage] selected=0 issues
+[2026-12-21T06:06:04.019Z] Cycle 29: [Gatekeeper] baseline health passed=true typecheck=true tests=true sandbox=local
+[2026-12-21T06:06:04.024Z] Cycle 29: [Reporter] updated /home/nightshift/nightshift/nightshift-techdebt-crew/runs/morning-report-2026-12-21.md
+[2026-12-21T06:06:04.024Z] Cycle 29 complete. Sleeping 600s until next shift cycle.
+[2026-12-21T06:17:11.765Z] Cycle 30: [Scanner] querying SonarQube Cloud (SCDO-MEL_nightshift-techdebt-crew)
+[2026-12-21T06:17:13.045Z] Cycle 30: [Scanner] qualityGate=OK openIssues=0
+[2026-12-21T06:17:13.046Z] Cycle 30: [Triage] selected=0 issues
+[2026-12-21T06:17:18.334Z] Cycle 30: [Gatekeeper] baseline health passed=true typecheck=true tests=true sandbox=local
+[2026-12-21T06:17:18.336Z] Cycle 30: [Fixer/Tirion] running periodic read-only tech-debt audit
+[2026-12-21T06:19:30.058Z] Cycle 30: [Fixer/Tirion] audit ok=true session=sess_34fe23c91a27771f model=qwen2.5-coder:1.5b summary="No user is attached to this run: nobody will answer a question or confirm a choice. Finish everything the request asks you to deliver, and state each assumption in your final messa"
+[2026-12-21T06:19:30.063Z] Cycle 30: [Reporter] updated /home/nightshift/nightshift/nightshift-techdebt-crew/runs/morning-report-2026-12-21.md
+[2026-12-21T06:19:30.063Z] Cycle 30 complete. Sleeping 600s until next shift cycle.
+[2026-12-21T06:30:33.555Z] Cycle 31: [Scanner] querying SonarQube Cloud (SCDO-MEL_nightshift-techdebt-crew)
+[2026-12-21T06:30:34.318Z] Cycle 31: [Scanner] qualityGate=OK openIssues=0
+[2026-12-21T06:30:34.318Z] Cycle 31: [Triage] selected=0 issues
+[2026-12-21T06:30:43.056Z] Cycle 31: [Gatekeeper] baseline health passed=true typecheck=true tests=true sandbox=local
+[2026-12-21T06:30:43.060Z] Cycle 31: [Reporter] updated /home/nightshift/nightshift/nightshift-techdebt-crew/runs/morning-report-2026-12-21.md
+[2026-12-21T06:30:43.061Z] Cycle 31 complete. Sleeping 600s until next shift cycle.
+[2026-12-21T06:41:46.166Z] Cycle 32: [Scanner] querying SonarQube Cloud (SCDO-MEL_nightshift-techdebt-crew)
+[2026-12-21T06:41:47.495Z] Cycle 32: [Scanner] qualityGate=OK openIssues=0
+[2026-12-21T06:41:47.495Z] Cycle 32: [Triage] selected=0 issues
+[2026-12-21T06:41:52.620Z] Cycle 32: [Gatekeeper] baseline health passed=true typecheck=true tests=true sandbox=local
+[2026-12-21T06:41:52.624Z] Cycle 32: [Reporter] updated /home/nightshift/nightshift/nightshift-techdebt-crew/runs/morning-report-2026-12-21.md
+[2026-12-21T06:41:52.624Z] Cycle 32 complete. Sleeping 600s until next shift cycle.
+[2026-12-21T06:53:00.507Z] Cycle 33: [Scanner] querying SonarQube Cloud (SCDO-MEL_nightshift-techdebt-crew)
+[2026-12-21T06:53:01.663Z] Cycle 33: [Scanner] qualityGate=OK openIssues=0
+[2026-12-21T06:53:01.663Z] Cycle 33: [Triage] selected=0 issues
+[2026-12-21T06:53:06.881Z] Cycle 33: [Gatekeeper] baseline health passed=true typecheck=true tests=true sandbox=local
+[2026-12-21T06:53:06.884Z] Cycle 33: [Fixer/Tirion] running periodic read-only tech-debt audit
+[2026-12-21T06:54:42.367Z] Cycle 33: [Fixer/Tirion] audit ok=true session=sess_b305e9d8cec074a4 model=qwen2.5-coder:1.5b summary="```json { "name": "diff_context", "arguments": { "path": ["target/src/ledger.ts"], "include_patch": true, "max_files": 2, "max_patch_bytes": 10240, "offset": 0 } } ```"
+[2026-12-21T06:54:42.372Z] Cycle 33: [Reporter] updated /home/nightshift/nightshift/nightshift-techdebt-crew/runs/morning-report-2026-12-21.md
+[2026-12-21T06:54:42.372Z] Cycle 33 complete. Sleeping 262s until next shift cycle.
+[2026-12-21T06:59:31.759Z] [Reporter] Shift finished; final report at /home/nightshift/nightshift/nightshift-techdebt-crew/runs/morning-report-2026-12-21.md
