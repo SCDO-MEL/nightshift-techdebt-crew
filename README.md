@@ -2,14 +2,15 @@
 
 Autonomous overnight technical-debt remediation crew built for the **WeMakeDevs Night Shift Hackathon** using **Tirion**, **Omega 1.8.3** (`@future-agi/omega-core`), and **SonarQube Cloud** quality gating.
 
-While engineers sleep, the 5-agent Omega crew continuously polls SonarQube Cloud, prioritizes open technical debt, isolates each fix inside a dedicated `git worktree`, delegates code changes exclusively to headless **Tirion** (backed by local Ollama `qwen2.5-coder:1.5b`), verifies every candidate fix inside Omega `LocalSandbox` (`typecheck` + unit tests + SonarQube Cloud Quality Gate), opens human-review PRs only when all gates pass, and compiles an executive morning briefing.
+While engineers sleep, the 5-agent Omega crew continuously polls SonarQube Cloud, prioritizes open technical debt, isolates each issue inside a dedicated `git worktree`, invokes headless **Tirion** (backed by local Ollama `qwen2.5-coder:1.5b`), verifies candidate fixes inside Omega `LocalSandbox` (`typecheck` + unit tests + SonarQube Cloud Quality Gate), and opens a human-review PR only when all gates pass and the worktree contains a diff. The morning briefing is written after every cycle.
 
 ## Verified Hackathon Run Summary
 
 - **6.5-Hour Unattended Night Shift:** `2026-12-21 11:29:04 AEDT` -> `17:59:31 AEDT` (**6.51 hours**, **33 completed cycles**, zero crashes)
 - **SonarQube Cloud Default Quality Gate:** **OK** ([SCDO-MEL_nightshift-techdebt-crew](https://sonarcloud.io/project/overview?id=SCDO-MEL_nightshift-techdebt-crew)) — **0 open issues** (0 bugs, 0 vulnerabilities, 0 code smells, 0 security hotspots), Reliability **A**, Security **A**, Maintainability **A**, Duplicated Lines **0.0%**
 - **Pull-the-Plug Resilience (`SIGKILL` Proof):** Process killed with `kill -9` mid-Cycle 2 (`gatekeeper`); atomic `.omega/checkpoint.json` and `.omega/ledger.json` survived intact; restart detected the interrupted checkpoint, skipped already-completed Cycle 1, and finished Cycle 2 cleanly (`runs/pull-the-plug-test.log`)
-- **Tirion + Local Ollama Execution:** 3 Phase-1 build/audit sessions (`runs/tirion-build-log.md`), 3 Cycle-3 worktree remediation sessions, and 10/11 periodic read-only health audits across Cycles 1–33 — all headless on local Ollama `qwen2.5-coder:1.5b` ($0.00 LLM API spend)
+- **Tirion + Local Ollama Execution:** 3 Phase-1 build/audit sessions (`runs/tirion-build-log.md`), 3 Cycle-3 worktree sessions, and 11 periodic read-only health audits across Cycles 1–33 (10 `ok=true`, 1 `ok=false` on Cycle 15). All ran headless on local Ollama `qwen2.5-coder:1.5b`.
+- **Observed Cycle-3 outcome:** the 3 Cycle-3 Tirion sessions each logged `changedFiles=0` and Gatekeeper opened **0 PRs** (`reason=All gates green; no diff to open PR`). The 6 SonarQube issues were resolved by commit `cee22e8` (2026-12-21 11:53:08 AEDT). Cycle 4 onward reported `qualityGate=OK openIssues=0`.
 
 ## Architecture
 
@@ -54,7 +55,8 @@ While engineers sleep, the 5-agent Omega crew continuously polls SonarQube Cloud
 
 ## Tirion Integration
 
-- **Headless Invocation (`crew/src/tirion.ts`):** Every code modification runs via `tirion --prompt ... --mode build --access workspace --format result-json` inside a per-issue `git worktree`, while periodic read-only health audits run via `--mode ask`.
+- **Headless Invocation (`crew/src/tirion.ts`):** The Fixer invokes `tirion --prompt ... --mode build --access workspace --format result-json` inside a per-issue `git worktree`. Periodic read-only health audits use `--mode ask`.
+- **Observed result:** In the recorded 6.5-hour shift, the 3 Cycle-3 Tirion remediation sessions returned `changedFiles=0`, so no Tirion-authored diff was committed and no PR was opened. Do not read those sessions as the source of commit `cee22e8`.
 - **Session Supervision:** Each Tirion subprocess is tracked with Omega `SubagentSupervisor` and `FileSubagentSessionStore`, so orphaned sessions after a crash are swept automatically on restart.
 - **Local Model:** Configured for local Ollama (`qwen2.5-coder:1.5b` at `http://127.0.0.1:11434`), enabling continuous 6.5+ hour autonomous operation with zero external API cost and zero secret leakage.
 
@@ -93,6 +95,8 @@ npx tsx crew/src/nightshift.ts --once --dry-run
 ```
 Queries SonarQube Cloud, runs baseline Gatekeeper verification inside Omega `LocalSandbox`, appends to `runs/night-shift.log` and `runs/omega-trace.json`, and writes `runs/morning-report-YYYY-MM-DD.md`.
 
+**Evidence note:** `--dry-run` disables code changes and PR creation, but it still writes `.omega/` state and the files under `runs/`. To avoid overwriting the committed 6.5-hour evidence, run demos in a disposable copy of the repository.
+
 ### 3. Run the Full 6.5-Hour Unattended Night Shift
 ```bash
 # Optional environment overrides (defaults shown):
@@ -108,24 +112,38 @@ npm run nightshift:run
 # Equivalent to: tsx crew/src/nightshift.ts --hours 6.5
 ```
 
-### 4. Reproduce the Pull-the-Plug (`SIGKILL`) Recovery Test
-Automated unit verification is included in `npm test` (`crew/test/ledger-and-recovery.test.ts`). To reproduce the live process-level `SIGKILL` test (as recorded in `runs/pull-the-plug-test.log`):
+### 4. Pull-the-Plug (`SIGKILL`) Recovery
+The authoritative recorded proof is `runs/pull-the-plug-test.log`: on 2026-12-21 at 11:25:52 AEDT, PID 769 was sent `kill -9` while Cycle 2 checkpoint `activeStep` was `gatekeeper`. The process exited 137. Restart logged `Pull-the-plug checkpoint detected: previousRunId=ns-8b84a434 cycle=2 activeStep=gatekeeper` and resumed at Cycle 2. `.omega/ledger.json` `cyclesCompleted` went from 1 to 2. Result: **PASS**.
+
+Automated unit coverage is in `npm test` (`crew/test/ledger-and-recovery.test.ts`).
+
+Do **not** repeat the live kill inside this checkout if you want to preserve the committed logs: the current `.omega/ledger.json` already has `cyclesCompleted: 33`, and a new run continues from that count rather than from Cycle 1. Use a disposable copy and start from a clean state directory:
+
 ```bash
-# Start a short multi-cycle dry run in the background
-npx tsx crew/src/nightshift.ts --hours 0.1 --interval-sec 5 --dry-run &
-SHIFT_PID=$!
+# From the repository root, copy to a disposable directory
+rm -rf /tmp/nightshift-ptp && mkdir -p /tmp/nightshift-ptp
+git archive HEAD | tar -x -C /tmp/nightshift-ptp
+cp -a node_modules /tmp/nightshift-ptp/node_modules
+cd /tmp/nightshift-ptp
 
-# Wait until Cycle 2 enters gatekeeper, then hard-kill the process
-sleep 12
-kill -9 "$SHIFT_PID"
-
-# Inspect surviving atomic state
+# Complete Cycle 1, then start Cycle 2 and kill the node process once the checkpoint is mid-cycle
+npx tsx crew/src/nightshift.ts --once --dry-run
+npx tsx crew/src/nightshift.ts --once --dry-run &
+for i in $(seq 1 80); do
+  if grep -q '"activeStep": "gatekeeper"' .omega/checkpoint.json 2>/dev/null; then
+    break
+  fi
+  sleep 0.25
+done
+# Kill the node process that owns the checkpoint, not only the shell job
+pkill -9 -f "crew/src/nightshift.ts --once --dry-run" || true
 cat .omega/checkpoint.json
-cat .omega/ledger.json
 
-# Restart — crew detects the interrupted checkpoint and resumes at Cycle 2 without redoing Cycle 1
+# Restart: expect "Pull-the-plug checkpoint detected" and continuation of the interrupted cycle
 npx tsx crew/src/nightshift.ts --once --dry-run
 ```
+
+Timing depends on SonarQube Cloud and local test duration, so poll the checkpoint instead of relying on a fixed sleep. If the checkpoint is already `idle`, the cycle finished before the kill and the run was not interrupted.
 
 ## Evidence & Verification Logs
 
