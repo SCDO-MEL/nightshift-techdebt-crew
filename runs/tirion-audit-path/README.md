@@ -42,7 +42,7 @@ The overnight unattended run (6.51 hours, 33 cycles, 2026-12-21) opened **0 pull
 | `attemptD-local-settings.toml.used` | temporary local provider setting pointing Tirion at the adapter |
 | `prompt.txt` | task prompt given to Tirion (same for all attempts) |
 | `adapter-log.txt` | adapter log showing text tool calls rewritten to `tool_calls` |
-| `ollama_toolcall_adapter.py` | adapter source |
+| `ollama_toolcall_adapter.py` (not on this branch) | adapter source. It was committed here as evidence in 969c8d9, then removed from this branch because it failed the SonarQube Cloud pull-request quality gate. It is still kept locally. |
 | `rerun-typecheck.txt`, `rerun-test.txt` | verification re-run before committing |
 
 Tirion session traces and config dumps were left out on purpose; they are kept locally.
