@@ -207,7 +207,7 @@ export async function runNightShift(options: CliOptions, baseConfig: NightShiftC
             appendLog(config.logFile, `Cycle ${cycle}: [Fixer/Tirion] running periodic read-only tech-debt audit`);
             const audit = await tirion.run({
               prompt:
-                "Perform a brief read-only code health check on target/src/ledger.ts and report in 2 concise sentences whether any invariants or edge cases need attention.",
+                "Perform a brief read-only code health check on crew/src/ledger.ts and report in 2 concise sentences whether any invariants or edge cases need attention.",
               workingDirectory: config.repoRoot,
               mode: "ask",
               access: "workspace",
