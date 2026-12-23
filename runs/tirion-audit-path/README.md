@@ -1,6 +1,6 @@
 # Tirion audit-path fix: evidence note
 
-This directory records a separate run made after the hackathon submission, on 22 December 2026 (AEDT), on an isolated git worktree at branch `nightshift/tirion-audit-path` (base `31e960a`). `main` was not changed.
+This directory records a separate run made after the hackathon submission, on 22 December 2026 (AEDT), on an isolated git worktree at branch `nightshift/tirion-audit-path` (base `31e960a`). That run did not change `main`. Pull request #1 later merged this branch into `main` on 23 December 2026.
 
 ## What changed
 
