@@ -1,0 +1,13 @@
+You are a coding agent working in the git repository at the current directory. Make exactly one small code change.
+
+Bug: in crew/src/nightshift.ts, around line 210, the periodic read-only tech-debt audit prompt string says:
+"Perform a brief read-only code health check on target/src/ledger.ts and report in 2 concise sentences whether any invariants or edge cases need attention."
+The path target/src/ledger.ts does not exist in this repository. The real ledger implementation is crew/src/ledger.ts.
+
+Task:
+1. Use your file editing tool (for example apply_patch) to edit crew/src/nightshift.ts so that this audit prompt refers to crew/src/ledger.ts instead of target/src/ledger.ts.
+2. Change nothing else and no other file.
+3. Do not run git commit, git push, or open pull requests.
+4. Afterwards, verify with a read or grep that crew/src/nightshift.ts now contains crew/src/ledger.ts in that audit prompt.
+
+You must actually call the editing tool so the file on disk changes. Do not just describe the change.

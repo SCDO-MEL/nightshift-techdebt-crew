@@ -1,0 +1,6 @@
+warning: provider_profiles.ollama is defined in user and local settings; the local definition replaces the complete provider profile — rename one to keep both (provider_profiles)
+tirion: session sess_0fb46b716e995a90
+warning: Run warning: ollama/qwen2.5-coder:7b: Ollama runs part of this model on the CPU at the context window Tirion asks for, so reading each prompt takes several times longer. A smaller Context window (`num_ctx`) for this Ollama Provider profile in /config may fit it on the GPU.
+tool: apply_patch · crew/src/nightshift.ts
+tool: apply_patch · crew/src/nightshift.ts · failed: could not acquire the patch mutation leases: failed to resolve secure invariant account-data directory for mutation lease file-mutation-leases-v1: the OS account home or an existing application-data parent is a symlink, has a different owner, or is writable by other users
+tirion: completed in 10m 28s · 1 tool call failed · qwen2.5-coder:7b · 17,912 input and 335 output tokens · $0.00 · session sess_0fb46b716e995a90

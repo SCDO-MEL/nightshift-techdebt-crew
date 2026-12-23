@@ -1,0 +1,11 @@
+warning: provider_profiles.ollama is defined in user and local settings; the local definition replaces the complete provider profile — rename one to keep both (provider_profiles)
+tirion: session sess_9b2b3831be39fd16
+warning: Run warning: ollama/qwen2.5-coder:7b: Ollama runs part of this model on the CPU at the context window Tirion asks for, so reading each prompt takes several times longer. A smaller Context window (`num_ctx`) for this Ollama Provider profile in /config may fit it on the GPU.
+tool: apply_patch · crew/src/nightshift.ts
+tool: shell · grep -C 5 'crew/src/ledger.ts' crew/src/nightshift.ts
+tool: shell · grep -C 5 'crew/src/ledger.ts' crew/src/nightshift.ts · failed: the apply_patch call before it in this response (call 1) failed, so this command was skipped: it would have checked the files that edit left unchanged; run it again once the edit applies
+tool: apply_patch · crew/src/nightshift.ts · failed: expected_sha256 not provided and no read_slice snapshot found; the lines around the match are under current_text, and an edit within them needs no read
+tool: apply_patch · crew/src/nightshift.ts
+tool: shell · grep -C 5 'crew/src/ledger.ts' crew/src/nightshift.ts
+warning: The Linux sandbox can't protect your files here, so shell commands can change any file you can · `tirion doctor --only sandbox` checks this machine's sandbox; Cause: `linux-direct-syscalls`: user namespaces here hold no capabilities: the command runs in none, as you, with every socket refused, loopback included; linux Landlock cannot enforce protected metadata write carve-outs under writable roots; running with seccomp isolation but no filesystem enforcement because mode is best_effort
+tirion: completed in 2m 36s · 4 tool calls · 1 file · qwen2.5-coder:7b · 27,810 input and 270 output tokens · $0.00 · session sess_9b2b3831be39fd16
